@@ -1,0 +1,86 @@
+<!-- 主要内容是问题排序和证据。次要内容是测试对照，末级为时间和方法。
+首要操作是选中主题查看原话。无外部组件，浅色，间距 4/8/12/16/24/32，字级 12/14/16/20/32，圆角 8。 -->
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨境 · 玩家反馈回测</title>
+<style>
+:root{--ink:#352722;--sub:#625349;--edge:#e4e2d3;--paper:#fdfdf6;--green:#086b4f;--wash:#ebffff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:32px}header,.line,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:.02em}h2{font-size:20px}h3{font-size:16px}
+small,.muted,summary{color:var(--sub)}small{font-size:12px}header{margin-bottom:24px}
+button,select,summary{cursor:pointer;font:inherit;color:inherit}
+button,select{background:white;border:1px solid var(--edge);padding:8px 12px;border-radius:8px}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+button:hover,select:hover{border-color:var(--green)}:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.banner{padding:16px 24px;background:var(--ink);color:white;display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:16px;align-items:center;border-radius:8px}
+.banner span{display:block;font-size:12px;color:var(--edge)}
+.banner b{font-size:20px}.banner i{display:block;height:4px;background:#5edcd3;margin:8px 0;border-radius:8px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+section,aside{background:white;border-radius:8px;padding:24px;min-width:0}
+aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.line{margin:24px 0 16px}.tabs{justify-content:start;gap:8px;margin:12px 0}
+.labels,.topic{display:grid;grid-template-columns:28px 1fr 44px 60px;align-items:center;gap:8px;text-align:left;width:100%;padding:12px 8px;border:0;border-radius:0}
+.labels{font-size:12px;color:var(--sub);padding-block:8px}.topic{border-top:1px solid var(--edge)}
+.topic span:nth-child(n+3),.labels span:nth-child(n+3){text-align:right}
+.topic[aria-current=true],.topic:hover{background:var(--wash);color:var(--green)}
+.topic[aria-current=true]{box-shadow:inset 4px 0 var(--green);font-weight:600}
+.ok{color:var(--green);font-weight:600}
+.note{padding:16px;background:var(--paper);border-left:3px solid var(--edge);margin:16px 0}
+.note.yes{border-color:var(--green)}
+.note p{margin-top:4px}details{margin:12px 0}summary{color:var(--green);font-weight:600}details p{margin-top:8px;max-width:72ch}
+.quote{padding:12px 0;border-top:1px solid var(--edge)}.quote p{font-size:16px;margin-top:4px;line-height:1.7}
+.quote details{margin:4px 0;font-size:12px}.quote details p{font-size:14px;color:var(--sub)}p{overflow-wrap:anywhere}
+footer{margin-top:24px;color:var(--sub)}
+@media(max-width:820px){main{padding:16px}h1{font-size:24px}.grid{grid-template-columns:1fr;gap:12px}.banner{grid-template-columns:repeat(3,1fr);gap:8px;padding:16px}.banner div:first-child{grid-column:1/-1}.banner b{font-size:16px}section,aside{padding:16px}aside{position:static;max-height:none}.topic,.labels{grid-template-columns:20px 1fr 32px 52px;gap:4px;font-size:12px}.tabs button{padding:8px}.topic{min-height:48px}#list{max-height:345px;overflow:auto}}
+</style>
+<main>
+<header><div><small>STEAM　/　玩家研究　·　2026</small><h1>墨境 · 玩家反馈回测</h1></div>
+<div class="muted"><span id="total"></span> 条简体中文评论　/　10 个补丁区间</div></header>
+<div class="banner" id="summary"></div>
+<details id="method"><summary>如何读这些数字？</summary>
+<p>用前 4 个区间训练、2 个区间选参数、后 4 个区间测试。每次最多取 10 个候选主题，测试集共 32 个展示位置。按补丁说明标注出 15 个“区间 × 主题”，其中 12 个在评论候选中出现。主题命中只表示大类一致。条形长度表示命中数占全部 15 项的比例。</p>
+<p>我对三种方法前十名里命中的 8 个不同主题逐项检查原文，只有症状和改动直接对应才标“具体”。这是 AI 事后复核，未经独立人工标注。开发者的更新不代表玩家需求的全部价值。NDCG@10 越高，补丁相关主题越靠前。没有正例的区间不参与该指标，剩 3 个区间。</p>
+<p>三种排序共用 Qwen 提取的反馈。训练模型采用成对逻辑回归，以提及数、差评占比、严重度、相对时间、原话向量相似度排序。6 批缺失字段修复后重新运行，沿用原测试区间。时间按公告发布划分，不能确认玩家实际运行版本。</p></details>
+<div class="line"><h2>对照玩家原话与补丁</h2><select aria-label="补丁区间" id="period"></select></div>
+<div class="grid"><section>
+<div id="range" class="muted"></div><div class="tabs" id="tabs"></div>
+<div class="labels"><span>序</span><span>反馈主题</span><span>提及</span><span>公告</span></div><div id="list"></div>
+</section><aside id="detail" aria-live="polite"></aside></div>
+<footer>时间均为北京时间。提及数按评论 ID 去重，同一评论可包含多个主题。仅供本机复核，原话可能包含个人信息。1.12 至 1.13 区间跨越 DLC 发售。</footer>
+</main>
+<script>
+const d=__DATA__;
+document.getElementById('total').textContent=d.windows.reduce((n,w)=>n+w.count,0);
+if(!d.reviewed)document.getElementById('method').textContent='当前结果未经逐项复核，仅按公告主题计算命中。';
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const names={frequency:'按提及数',qwen:'Qwen 排序',pairwise:'训练模型'};
+let i=9,m='qwen',key='2';
+$('summary').innerHTML='<div><h3>测试集 · 前十命中</h3><span>4 个区间，共 15 项公告主题</span></div>'+Object.entries(names).map(([k,n])=>{let a=d.metrics[k];return '<div>'+n+'<br><b>'+a.hits+' 项</b><span>具体吻合 '+(d.reviewed?a.specific+' 项':'待复核')+'</span><i style="width:'+a.hits/15*100+'%"></i><span>NDCG@10　'+a.macro_ndcg.toFixed(3)+'</span></div>'}).join('');
+const version=j=>d.windows[j].version+' → '+(d.windows[j+1]?.version||'1.13');
+$('period').innerHTML=d.windows.map((w,j)=>'<option value="'+j+'">'+(j<4?'训练':j<6?'验证':'测试')+'　'+version(j)+'</option>').reverse().join('');
+$('period').value=i;
+$('period').onchange=e=>{i=+e.target.value; key=null; render()};
+function render(){
+let w=d.windows[i],order=w.orders[m];if(!key)key=order[0];
+$('range').textContent=w.start+' – '+w.end+'　·　'+w.count+' 条评论';
+$('tabs').innerHTML=Object.entries(names).map(([k,n])=>'<button data-method="'+k+'" aria-pressed="'+(k==m)+'">'+n+'</button>').join('');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{m=b.dataset.method;key=null;render()});
+$('list').innerHTML=order.map((t,j)=>{let a=w.rows.find(x=>x.topic==t),hit=w.labels[t];
+return '<button class="topic" data-topic="'+t+'"><span>'+(j+1)+'</span><span>'+esc(a.name)+'</span><span>'+a.n+'</span><span class="'+(hit?'ok':'muted')+'">'+(hit?'同主题':'—')+'</span></button>'}).join('')||'未抽取到可用反馈';
+$('list').scrollTop=0;
+$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{key=b.dataset.topic;detail();if(innerWidth<=820)$('detail').scrollIntoView()}); detail()
+}
+function detail(){
+let w=d.windows[i],r=w.rows.find(a=>a.topic==key);
+$('list').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.topic===key)));
+if(!r){$('detail').textContent='无证据可展示';return}
+let a=d.audit[i+'/'+key],label=w.labels[key];
+$('detail').innerHTML='<small>第 '+(w.orders[m].indexOf(key)+1)+' 位　/　'+r.n+' 条提及　·　其中 '+r.neg+' 条差评</small><h2>'+esc(r.name)+'</h2>'+
+'<div class="note '+(a?.[0]?'yes':'')+'"><strong>'+(a?(a[0]?'具体问题吻合':'仅主题吻合'):label?'公告涉及此主题':'公告未标注此主题')+'</strong>'+
+(a?'<p>'+esc(a[1])+'</p>':'')+(label?'<details><summary>查看补丁原文</summary><p>'+esc(label)+'</p></details>':'')+'</div>'+
+r.evidence.map(e=>'<div class="quote"><small>'+e.date+'　'+(e.positive?'推荐':'不推荐')+'　#'+esc(e.id)+'</small><p>'+esc(e.quote)+'</p><details><summary>完整评论</summary><p>'+esc(e.text)+'</p></details></div>').join('');
+$('detail').scrollTop=0
+}
+render()
+</script></html>

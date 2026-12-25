@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>墨境 · 玩家反馈手记</title>
+<style>
+:root{--paper:#fbf7eb;--black:#232720;--red:#ba3623;--muted:#68675f;--line:#bdb8a8;--serif:"Songti SC","STSong","SimSun",serif;--mono:Menlo,Consolas,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--black);background:radial-gradient(ellipse at 50% 49%,#e3dcd1 0%,#f9f8f5 68%);font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+button,a{cursor:pointer;text-decoration:none;color:inherit;touch-action:manipulation}
+button{font:inherit;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+body{min-height:100svh;display:flex;flex-direction:column;padding:24px 5vw 20px}
+header,footer,.spread,.folio,.controls,.tabs,.side,.label,.results,.ranks,.stamps{display:flex;align-items:center;justify-content:space-between}
+header{gap:18px;margin-bottom:28px;font:600 12px/2.1 var(--mono);letter-spacing:.06em}
+#back,header a{border-bottom:1px solid var(--black);letter-spacing:inherit}
+header>a{color:#30362f}
+header em{font:italic 600 20px Georgia;letter-spacing:-.03em}
+.round{width:38px;height:38px;display:grid;place-items:center;border:1px solid #979788;border-radius:50%;font:20px Arial}
+.round:hover,.round.black{background:var(--black);border-color:var(--black);color:white}
+.round.black:hover{background:var(--red);border-color:var(--red)}
+#back:hover,header a:hover,.tabs button:hover,summary:hover{color:var(--red)}
+.side{gap:24px}
+.spread{width:min(100%,1120px);margin:auto;position:relative;align-items:stretch;justify-content:center;box-shadow:0 30px 55px -23px #3a2d1c52,0 8px 15px -5px #4b332837,0 1px 0 1px #d0c6b4,0 4px #fffaf0,0 5px #ccc2b3,0 7px #f6f0e6;perspective:1900px}
+.page{position:relative;width:50%;min-width:0;min-height:clamp(545px,66vh,705px);padding:28px clamp(24px,3vw,45px);background:var(--paper);display:flex;flex-direction:column;isolation:isolate}
+.page:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#422e1c28,#7055350d 4%,transparent 14%,transparent 98%,#271d1306);z-index:2}
+.cover{overflow:hidden;background:#f5f0df;border-radius:3px 0 0 3px;border-right:1px solid #977b5c59}
+.cover:after{transform:rotate(180deg)}
+.cover h1{font:900 clamp(74px,9vw,111px)/1.1 var(--serif);letter-spacing:-.085em;margin:6% 0 3%;display:flex;align-items:start;gap:24px}
+.cover h1 small{font:600 14px/1.12 var(--serif);border:2px solid var(--red);color:var(--red);padding:4px;letter-spacing:1px;writing-mode:vertical-rl;transform:rotate(5deg);margin-top:6%}
+.cover h2{font:900 clamp(22px,2.5vw,35px)/1.3 var(--serif);letter-spacing:.07em}
+.cover p{font-size:13px;margin-top:11px;letter-spacing:.04em}
+.folio{font:600 11px/1.5 var(--mono);letter-spacing:.07em;border-bottom:1px solid;padding-bottom:10px;gap:6px}
+.cover .folio{font-family:Georgia,serif;font-size:13px}
+.cover .folio span:last-child{color:var(--red);font:600 12px var(--mono)}
+#painting{position:absolute;width:100%;height:67%;bottom:0;left:0;z-index:-1}
+.grain{position:absolute;inset:0;width:100%;height:100%;opacity:.11;mix-blend-mode:multiply;pointer-events:none}
+.cover .folio.end{border:0;margin-top:auto;color:#fff9ef;padding:0;align-items:end;letter-spacing:.13em;font:11px var(--mono)}
+.barcode{background:repeating-linear-gradient(90deg,#fff8ee 0 1px,transparent 1px 4px,#fff8ee 4px 6px,transparent 6px 7px,#fff8ee 7px 10px,transparent 10px 12px);width:85px;height:24px}
+.tabs{position:absolute;right:6.8%;top:-33px;gap:4px;align-items:end}
+.tabs button{font:600 12px/1.1 system-ui;padding:8px 15px 9px;white-space:nowrap;background:#e6deca;border-radius:5px 6px 0 0;box-shadow:inset 0 -3px 4px #514b3210}
+.tabs button[aria-pressed=true]{background:var(--red);color:#fff9e9;padding-top:11px}
+.leaf{border-radius:0 3px 3px 0}
+.sheet{flex:1;display:flex;flex-direction:column;transform-origin:left center}
+.turn{animation:page .38s ease-out}
+@keyframes page{0%{transform:rotateY(-45deg) translateX(-10px);opacity:.1}100%{transform:rotateY(0);opacity:1}}
+.label{font:600 12px var(--mono);letter-spacing:.08em;margin:26px 0 12px;color:var(--red)}
+.sheet h2{font:900 clamp(26px,2.65vw,37px)/1.25 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+.sheet p{font-size:15px;line-height:1.68}
+.compare{border-block:1px solid var(--line);margin:24px 0 20px;padding:15px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.compare div+div{border-left:1px solid var(--line);padding-left:16px}
+h3{font:600 12px/1.4 system-ui;letter-spacing:.09em;color:var(--muted);margin:0 0 7px}
+.stamps{gap:18px;align-items:center;justify-content:start}
+.stamps b{flex-shrink:0;padding:5px 10px;font:900 15px var(--serif);border:3px double;transform:rotate(-5deg);color:var(--red)}
+.stamps b.ok{color:#2b6551}
+.stamps p{font-size:14px}
+.ranks{justify-content:start;flex-wrap:wrap;gap:6px 17px;font:12px/1.6 var(--mono);color:var(--muted);margin-top:20px}
+.controls{border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
+.controls .side{gap:8px}.controls .round{width:33px;height:33px}
+#cases{display:flex;align-items:center;gap:2px}
+#cases button{font:12px var(--mono);width:29px;height:34px;color:#524f47;border-bottom:2px solid transparent}
+#cases button[aria-pressed=true],#cases button:hover{font-weight:700;color:var(--red);border-color:var(--red)}
+#cases b{font:12px var(--mono)}
+footer{gap:16px;margin:28px auto 0;font-size:12px;width:min(100%,1120px);color:var(--muted)}
+footer a{border-bottom:1px solid;white-space:nowrap;font-weight:600}
+.results{gap:10px;margin:20px 0 10px;font:13px var(--mono)}
+select{font:13px system-ui;max-width:65%;color:inherit;padding:6px;background:none;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;margin-bottom:16px}
+th,td{padding:8px 2px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--muted)}th:first-child,td:first-child{text-align:left}
+tbody tr:nth-child(2){color:var(--red);font-weight:650}
+.sheet .note{color:var(--muted);font-size:12px;margin-top:12px}
+.rule{display:grid;grid-template-columns:48px 1fr;border-top:1px solid var(--line);gap:10px;padding:12px 0}
+.rule b{font:italic bold 25px Georgia;color:var(--red)}
+.rule p{font-size:14px}
+.methods{margin-top:19px}
+@media(min-width:901px) and (max-height:760px){
+ body{padding-block:13px}header{margin-bottom:26px}footer{margin-top:18px}.page{min-height:510px;padding-block:21px}.label{margin:18px 0 10px}.compare{margin:17px 0 16px}.controls{margin-top:14px}
+}
+@media(max-width:900px){
+ body{padding:12px 4vw 20px}
+ header{margin-bottom:12px;font-size:11px}header em{display:none}.side{gap:14px}
+ .spread{display:block;width:min(100%,660px)}.page{width:100%;min-height:0;padding:20px 24px}
+ .cover{height:178px;padding:12px 20px}.cover .folio{border:0;font-size:10px;padding:0}.cover .folio span:last-child{font-size:10px}
+ .cover h1{font-size:52px;margin:9px 0 3px;gap:10px}.cover h1 small{font-size:9px;margin-top:2%;padding:2px}.cover h2{font-size:18px}.cover p{font-size:11px;margin-top:4px}
+ #painting{width:58%;left:auto;right:0;height:94%;mask-image:linear-gradient(90deg,transparent,#000 35%)}.cover .end.folio{display:none}
+ .leaf{min-height:480px}.leaf:after{background:none}.tabs{right:4%;top:-33px}.tabs button{padding-inline:13px}
+ .label{margin:17px 0 10px}.sheet p{font-size:14px}.compare{gap:11px;margin:16px 0;padding:13px 0}.compare div+div{padding-left:11px}
+ .folio,.label{font-size:10px}.stamps{gap:10px}.stamps p{font-size:13px}.stamps b{font-size:13px;padding:5px 6px}
+ .ranks{font-size:11px;gap:4px 9px;margin-top:14px}
+ .controls{padding-top:10px;margin-top:12px}#cases button{width:24px}
+ footer{margin-top:18px;font-size:11px;align-items:start}
+}
+@media(max-width:420px){
+ .page{padding-inline:15px}.leaf{min-height:458px}.cover h2{font-size:17px}.cover p{font-size:10px}
+ #cases button{width:21px;font-size:11px}.controls .side{gap:5px}.sheet h2{font-size:24px}
+ .cover .folio span:last-child{display:none}th,td{font-size:11px}
+ .rule{grid-template-columns:32px 1fr}.rule p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.turn{animation:none}}
+</style>
+</head>
+<body>
+<header><button id="back" hidden>← 返回作品</button><span id="mark">FIELD NOTES &nbsp; / &nbsp; 03</span><em>Selected Work</em>
+<div class="side"><a href="https://github.com/YanMinLiOfficial/realm-of-ink-feedback" target="_blank" rel="noopener">GitHub ↗</a><button id="close" class="round black" aria-label="回到储物柜" hidden>×</button></div></header>
+<main class="spread">
+<section class="page cover">
+<div class="folio"><span>REALM OF INK</span><span>VOL. 03 &nbsp; / &nbsp; 2026</span></div>
+<h1>墨境<small>回测</small></h1><h2>玩家反馈手记</h2>
+<p>Steam 简中评论 &nbsp; / &nbsp; 1,613 条</p>
+<svg id="painting" viewBox="0 0 560 400" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="fog" x2="0" y2="1"><stop stop-color="#f5f0df" stop-opacity="0"/><stop offset=".67" stop-color="#f5f0df" stop-opacity=".88"/></linearGradient>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045 .065" numOctaves="4" seed="3" result="h"/><feDisplacementMap in="SourceGraphic" in2="h" scale="22"/></filter>
+</defs>
+<circle fill="#c74129" cx="423" cy="108" r="69"/>
+<g id="ridges"></g>
+<g id="birds" fill="#292b25"></g>
+</svg>
+<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/></filter><rect filter="url(#n)" width="100%" height="100%"/></svg>
+<div class="folio end"><span>GAME RESEARCH<br>1.01 &nbsp;—&nbsp; 1.13</span><i class="barcode"></i></div>
+</section>
+<section class="page leaf">
+<nav class="tabs" aria-label="手记章节"><button>案例</button><button>评测</button><button>方法</button></nav>
+<div class="folio"><span id="chapter"></span><span id="folio"></span></div>
+<div class="sheet" id="sheet" aria-live="polite"></div>
+<div class="controls"><div id="cases"></div><div class="side"><button class="round" id="prev" aria-label="上一页">←</button><button class="round black" id="next" aria-label="下一页">→</button></div></div>
+</section>
+</main>
+<footer><span>同一主题的补丁，回应了玩家的具体诉求吗？</span><a href="https://github.com/YanMinLiOfficial/realm-of-ink-feedback/tree/main/demo" target="_blank" rel="noopener">复核数据 ↗</a></footer>
+<script id="snapshot" type="application/json">[{"start":"1.01","end":"1.02","reviews":203,"mentions":81},{"start":"1.02","end":"1.03","reviews":156,"mentions":35},{"start":"1.03","end":"1.04","reviews":150,"mentions":41},{"start":"1.04","end":"1.05","reviews":176,"mentions":80},{"start":"1.05","end":"1.06","reviews":191,"mentions":105},{"start":"1.06","end":"1.07","reviews":56,"mentions":38},{"start":"1.07","end":"1.1","reviews":322,"mentions":129,"patch":[1,6,9,10,11,15,22],"order":{"frequency":[1,7,11,4,12,2,16,18,23,14,19,9,13,15,20,30,6,10,17,8,21,22,24,25,28,31,32],"qwen":[2,1,4,16,11,12,14,7,9,13,6,8,10,15,17,18,19,20,23,21,22,24,25,28,30,31,32],"pairwise":[32,22,8,25,28,17,30,13,21,14,10,24,31,20,9,16,7,2,4,11,15,6,18,23,1,19,12]},"specific":[1]},{"start":"1.1","end":"1.11","reviews":13,"mentions":8,"patch":[2,7,23],"order":{"frequency":[4,5,7,9,12,16,24,31],"qwen":[4,5,12,16,31,7,9,24],"pairwise":[7,12,16,4,5,31,9,24]},"specific":[]},{"start":"1.11","end":"1.12","reviews":9,"mentions":4,"patch":[22],"order":{"frequency":[8,10,20,30],"qwen":[8,10,20,30],"pairwise":[8,10,20,30]},"specific":[]},{"start":"1.12","end":"1.13","reviews":337,"mentions":125,"patch":[2,8,13,14],"order":{"frequency":[1,11,18,12,13,2,4,24,7,9,16,31,8,25,6,14,17,28,30,32,10,15,19,22,23],"qwen":[2,4,13,12,11,1,9,7,8,16,18,24,31,15,17,14,10,22,23,25,28,30,32,6,19],"pairwise":[23,32,22,15,10,24,19,30,8,2,14,18,12,17,13,31,9,4,6,16,28,7,25,11,1]},"specific":[2]}]</script>
+<script>
+const $=q=>document.querySelector(q)
+const data=JSON.parse($('#snapshot').textContent)
+if(window.parent!==window){
+ $('#back').hidden=$('#close').hidden=false;$('#mark').hidden=true
+ $('#back').onclick=()=>parent.postMessage('ink:back','*')
+ $('#close').onclick=()=>parent.postMessage('ink:close','*')
+}
+let seed=2026
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function paint(){
+ const layers=[
+  [[182,159,120,169,174,137,151,125,155,83,126,73,113],'#949e94'],
+  [[118,130,158,177,145,176,190,172,125,193,172,143,135],'#657166'],
+  [[185,217,178,211,240,221,197,226,194,171,118,140,106],'#495850'],
+  [[170,159,191,239,251,270,262,278,259,241,196,186,148],'#34433d'],
+  [[199,245,262,284,300,312,337,310,298,265,233,245,223],'#1d2926']]
+ let out=''
+ layers.forEach(([v,fill],j)=>{
+  const coords=[]
+  for(let x=-20;x<=580;x+=2){
+   const t=(x+20)/50,i=Math.min(11,Math.floor(t))
+   const y=v[i]+(v[i+1]-v[i])*(t-i)+6*Math.sin(x/8+j)+4*Math.sin(x/5)+rand()*7
+   coords.push([x,y])
+  }
+  out+='<path d="M'+coords.map(([x,y])=>x+','+y.toFixed(2)).join(' L')+' V435 H-20Z" fill="'+fill+'" filter="url(#rough)"/>'
+  if(j>=2){
+   for(const [x,y] of coords){
+    if(rand()>.56)continue
+    let h=(j===4?30:12)*rand()+4
+    if(j===4&&x===456)h=74
+    out+='<path transform="translate('+x+','+(y+7)+') scale('+(h/30)+')" d="M-1 6V-6L-9-4 -4-12 -7-11 -3-18 -5-17 0-30 5-16 3-18 7-10 4-11 9-4 1-6V6Z" fill="'+fill+'"/>'
+   }
+  }
+  if(j<4)out+='<rect y="'+(85+j*44)+'" width="560" height="130" fill="url(#fog)"/>'
+ })
+ $('#ridges').innerHTML=out
+ $('#birds').innerHTML=Array.from({length:10},(_,i)=>'<path transform="translate('+(272+i*13)+' '+(58+Math.sin(i*.45)*13+rand()*24)+') rotate('+(rand()*26-13)+') scale('+(rand()*.7+.38)+')" d="M-12-4Q-4-4 0 0Q6-6 12-6Q5-3 0 3Q-4-1-12-4"/>').join('')
+}
+paint()
+const cases=[
+ [6,22,'皮肤立绘','换了皮肤，立绘也会变吗？','装备新皮肤后，希望对话框中的人物立绘也随之切换。','新增三套秋季主题皮肤。','皮肤数量增加了，公告没有提及对话立绘能否同步切换。'],
+ [6,1,'特效与帧率','能否调低特效来减少卡顿？','战斗特效拖慢帧率，希望能调低特效质量。','新增特效质量选项，并降低特效的性能开销。','玩家想调整的选项和预期改善的性能问题，补丁都明确提到了。'],
+ [6,9,'战斗视野','调低画质就能看清敌人吗？','伤害数字和敌我特效互相遮挡，难以辨认攻击。','增加特效质量设置。','可以降低画质，仍缺少关于伤害数字布局或敌我特效区分的说明。'],
+ [6,11,'流派平衡','调一件墨宝能缩小流派差距吗？','部分流派明显更强，希望调整不同墨宝的强度。','公告列出了蚩尤墨的伤害改动。','这次调整涉及平衡性，已有反馈不足以对应到这件墨宝的具体改动。'],
+ [7,7,'战斗交互','优化提示能解决角色过强吗？','角色能力过强，部分战斗缺少来回交手的过程。','调整某个重击的释放提示。','提示变化和角色强度涉及不同的体验问题。'],
+ [9,2,'黑屏','退出后再进游戏，为什么会黑屏？','退出后重新进入游戏会黑屏，无法正常继续。','公告提到返回主菜单及继续游戏时出现黑屏的问题。','触发场景和异常现象都吻合。补丁提及该问题，实际修复效果仍需实测。'],
+ [9,8,'闪避手感','索敌范围改了，闪避会更顺手吗？','希望改善闪避手感或增加可用次数。','调整特定墨宝的索敌范围。','玩家关注闪避操作，公告没有明确回应闪避次数或手感。'],
+ [9,13,'敌人行为','追踪弹和召唤异常是一回事吗？','玩家讨论敌人的追踪弹等攻击方式。','处理特定敌人无法召唤的问题。','两者都与敌人行为有关，发生异常的动作不同。']
+]
+const methods=[['frequency','按提及数'],['qwen','Qwen 排序'],['pairwise','成对逻辑回归']]
+let page=0,period='all'
+function score(rows,key){
+ let hits=0,specific=0,n=0,sum=0
+ for(const w of rows){
+  const order=w.order[key],top=order.slice(0,10)
+  const gain=i=>1/Math.log2(i+2)
+  hits+=top.filter(x=>w.patch.includes(x)).length
+  specific+=top.filter(x=>w.specific.includes(x)).length
+  const ideal=order.filter(x=>w.patch.includes(x)).slice(0,10).reduce((s,_,i)=>s+gain(i),0)
+  if(ideal){sum+=top.reduce((s,x,i)=>s+(w.patch.includes(x)?gain(i):0),0)/ideal;n++}
+ }
+ return [hits,specific,n?(sum/n).toFixed(3):'—']
+}
+function results(){
+ const rows=period==='all'?data.slice(6):[data[+period]]
+ const scores=methods.map(([m])=>score(rows,m))
+ $('#reviews').textContent=rows.reduce((a,w)=>a+w.reviews,0)+' 条评论 · '+rows.reduce((a,w)=>a+Math.min(10,w.order.frequency.length),0)+' 项'
+ $('tbody').innerHTML=scores.map(([h,s,d],i)=>'<tr><td>'+methods[i][1]+'</td><td>'+h+'</td><td>'+s+'</td><td>'+d+'</td></tr>').join('')
+ $('#comment').textContent=({'all':'Qwen 比按提及数排序多命中 2 个主题，两者都只有 2 项与具体问题吻合。仅凭主题命中数，还看不出 AI 排序更能识别实际诉求。',6:'Qwen 额外命中的主题是特效遮挡。降低画质能否改善遮挡，公告没有给出答案。',7:'本期仅有 8 个候选，三种方法都会把它们全部列入前十。命中数无法区分排序优劣。',8:'候选主题和公告没有交集。即便给出最佳排序，也无法命中，本期不计入平均 NDCG。',9:'三种排序都命中了黑屏问题。Qwen 比按提及数排序多命中了闪避主题，具体诉求仍未对应。'})[period]
+}
+const pad=n=>String(n).padStart(2,'0')
+function render(){
+ const group=page<8?0:page-7
+ document.querySelectorAll('.tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===group))
+ $('#chapter').textContent=['01  /  CASE NOTES','02  /  EVALUATION','03  /  METHOD'][group]
+ $('#folio').textContent='P. '+pad(page+1)+'  /  10'
+ const s=$('#sheet')
+ s.classList.remove('turn');void s.offsetWidth;s.classList.add('turn')
+ if(page<8){
+  const [w,k,theme,title,request,patch,why]=cases[page],d=data[w],hit=d.specific.includes(k)
+  s.innerHTML='<div class="label"><span>'+theme+'</span><span>'+d.start+' → '+d.end+'</span></div><h2>'+title+'</h2><div class="compare"><div><h3>玩家诉求 · 摘要</h3><p>'+request+'</p></div><div><h3>补丁说明 · 摘要</h3><p>'+patch+'</p></div></div><div class="stamps"><b class="'+(hit?'ok':'')+'">'+(hit?'具体吻合':'仅同主题')+'</b><p>'+why+'</p></div><div class="ranks">'+methods.map(([id,name])=>'<span>'+name+' #'+(d.order[id].indexOf(k)+1)+'</span>').join('')+'</div><p class="note"># 表示该主题在当期的位置。评测只计入各方法的前十项。</p>'
+  $('#cases').innerHTML=cases.map((c,i)=>'<button aria-pressed="'+(page===i)+'" aria-label="'+c[2]+'" title="'+c[2]+'">'+pad(i+1)+'</button>').join('')
+  document.querySelectorAll('#cases button').forEach((b,i)=>b.onclick=()=>{page=i;render();$('#cases [aria-pressed=true]').focus({preventScroll:true})})
+ }else if(page===8){
+  s.innerHTML='<div class="label">各区间最多取前 10 项</div><h2>AI 排序多找到了什么？</h2><div class="results"><select aria-label="测试区间"><option value="all">全部测试区间</option>'+data.slice(6).map((w,i)=>'<option value="'+(i+6)+'">'+w.start+' → '+w.end+'</option>').join('')+'</select><span id="reviews"></span></div><table><thead><tr><th>排序方式</th><th>同主题</th><th>具体吻合</th><th>NDCG@10</th></tr></thead><tbody></tbody></table><p id="comment"></p><p class="note">NDCG@10 衡量相关主题是否靠前。没有可命中候选的区间记为「—」，其余三个区间等权平均。</p>'
+  $('select').value=period;$('select').onchange=e=>{period=e.target.value;results()};results()
+  $('#cases').innerHTML='<b>评测结果 / 09</b>'
+ }else{
+  s.innerHTML='<div class="label">从评论到补丁</div><h2>怎样核对一条反馈？</h2><div class="methods">'+['用相邻公告划分 10 个区间，排除跨期修改和空白评论，保留 1,613 条。公告时间无法证明玩家所用版本。','Qwen Plus 提取问题，逐条校验引文。从 401 条评论中保留 646 条主题提及。','按时间划分 4 个训练、2 个验证、4 个测试区间。用 359 个正负比较对训练逻辑回归排序器。三种排序使用相同候选。','固定排序后对照下次公告。Codex 辅助整理标签，复核前十命中并集中的 8 项。没有独立人工盲评，工程修复后复用了测试区间。'].map((t,i)=>'<div class="rule"><b>'+pad(i+1)+'</b><p>'+t+'</p></div>').join('')+'</div>'
+  $('#cases').innerHTML='<b>研究方法 / 10</b>'
+ }
+}
+function step(n){page=(page+10+n)%10;render()}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+document.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>{page=[0,8,9][i];render()})
+window.onkeydown=e=>{
+ if(e.key==='Escape'&&parent!==window)$('#close').click()
+ if(e.target.tagName==='SELECT')return
+ if(e.key==='ArrowRight')step(1)
+ if(e.key==='ArrowLeft')step(-1)
+}
+let down
+$('#sheet').addEventListener('touchstart',e=>{down=e.touches[0]},{passive:true})
+$('#sheet').addEventListener('touchend',e=>{if(!down)return;const dx=e.changedTouches[0].clientX-down.clientX,dy=e.changedTouches[0].clientY-down.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)step(dx<0?1:-1);down=null})
+render()
+</script></body></html>
